@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Puneet Fit</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#0f0f17" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow" id="todayLabel">Today</p>
+        <h1>Puneet Fit</h1>
+      </div>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </header>
+
+    <section class="card hero">
+      <div>
+        <p class="eyebrow">Today’s workout</p>
+        <h2 id="workoutTitle">Loading...</h2>
+        <p id="workoutSub" class="muted"></p>
+      </div>
+      <div class="emoji" id="workoutEmoji">💪</div>
+    </section>
+
+    <section class="grid two">
+      <div class="card metric">
+        <p>Calories</p>
+        <h3><span id="caloriesTotal">0</span> / <span id="calorieGoal">1750</span></h3>
+        <div class="bar"><span id="calorieBar"></span></div>
+      </div>
+      <div class="card metric">
+        <p>Protein</p>
+        <h3><span id="proteinTotal">0</span>g / <span id="proteinGoal">120</span>g</h3>
+        <div class="bar"><span id="proteinBar"></span></div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="workout">Workout</button>
+      <button class="tab" data-tab="food">Food</button>
+      <button class="tab" data-tab="progress">Progress</button>
+      <button class="tab" data-tab="settings">Goals</button>
+    </nav>
+
+    <section id="workout" class="panel active">
+      <div id="exerciseList"></div>
+    </section>
+
+    <section id="food" class="panel">
+      <div class="card">
+        <h2>Quick add meal</h2>
+        <div class="form-row">
+          <input id="foodName" placeholder="Food e.g. Greek yogurt" />
+          <input id="foodCalories" type="number" placeholder="Calories" />
+          <input id="foodProtein" type="number" placeholder="Protein g" />
+          <button id="addFoodBtn">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Today’s meals</h2>
+        <div id="mealList" class="list"></div>
+      </div>
+      <div class="card">
+        <h2>Saved foods</h2>
+        <div id="savedFoods" class="chips"></div>
+      </div>
+    </section>
+
+    <section id="progress" class="panel">
+      <div class="card">
+        <h2>Weekly check-in</h2>
+        <div class="form-row">
+          <input id="weightInput" type="number" step="0.1" placeholder="Weight kg" />
+          <input id="waistInput" type="number" step="0.1" placeholder="Waist cm" />
+          <input id="hipsInput" type="number" step="0.1" placeholder="Hips cm" />
+          <button id="saveProgressBtn">Save</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Progress history</h2>
+        <div id="progressList" class="list"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel">
+      <div class="card">
+        <h2>Your recomposition goals</h2>
+        <label>Calories/day <input id="goalCaloriesInput" type="number" /></label>
+        <label>Protein/day <input id="goalProteinInput" type="number" /></label>
+        <label>Current weight range <input value="54–55 kg" disabled /></label>
+        <label>Focus <input value="Fat loss + muscle gain" disabled /></label>
+        <button id="saveGoalsBtn">Save goals</button>
+      </div>
+      <div class="card tip">
+        <h2>Short tips</h2>
+        <p id="tipText"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
